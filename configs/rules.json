@@ -1,0 +1,96 @@
+[
+  {
+    "protocol": "SSH",
+    "product": "OpenSSH",
+    "pattern": "(?i)SSH-\\d+\\.\\d+-OpenSSH_(?P<version>[^\\s]+)",
+    "os_patterns": {
+      "Ubuntu": "(?i)Ubuntu",
+      "Debian": "(?i)Debian",
+      "CentOS": "(?i)CentOS",
+      "Red Hat": "(?i)Red\\s*Hat",
+      "Windows": "(?i)Windows"
+    },
+    "confidence": 0.95,
+    "priority": 100
+  },
+  {
+    "protocol": "HTTP",
+    "product": "nginx",
+    "pattern": "(?i)Server:\\s*nginx/(?P<version>[^\\s]+)",
+    "os_patterns": {
+      "Ubuntu": "(?i)Ubuntu",
+      "Debian": "(?i)Debian",
+      "CentOS": "(?i)CentOS",
+      "Red Hat": "(?i)Red\\s*Hat",
+      "Windows": "(?i)Windows"
+    },
+    "confidence": 0.95,
+    "priority": 95
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Apache",
+    "pattern": "(?i)Server:\\s*Apache/(?P<version>[^\\s]+)",
+    "os_patterns": {
+      "Ubuntu": "(?i)Ubuntu",
+      "Debian": "(?i)Debian",
+      "CentOS": "(?i)CentOS",
+      "Red Hat": "(?i)Red\\s*Hat",
+      "Windows": "(?i)Windows"
+    },
+    "confidence": 0.95,
+    "priority": 95
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Jetty",
+    "pattern": "(?i)Server:\\s*Jetty[/(](?P<version>[^\\s)]+)",
+    "confidence": 0.90,
+    "priority": 90
+  },
+  {
+    "protocol": "FTP",
+    "product": "ProFTPD",
+    "pattern": "(?i)ProFTPD\\s+(?P<version>[^\\s]+)",
+    "os_patterns": {
+      "Debian": "(?i)Debian",
+      "Ubuntu": "(?i)Ubuntu"
+    },
+    "confidence": 0.90,
+    "priority": 85
+  },
+  {
+    "protocol": "FTP",
+    "product": "vsFTPd",
+    "pattern": "(?i)vsFTPd\\s*(?P<version>[^\\s)]*)",
+    "confidence": 0.85,
+    "priority": 80
+  },
+  {
+    "protocol": "Redis",
+    "product": "Redis",
+    "pattern": "(?i)(?:\\+OK|\\-ERR|\\-NOAUTH|redis-server|redis_version)",
+    "os_patterns": {
+      "Debian": "(?i)Debian",
+      "Ubuntu": "(?i)Ubuntu",
+      "CentOS": "(?i)CentOS",
+      "Windows": "(?i)Windows"
+    },
+    "confidence": 0.85,
+    "priority": 75
+  },
+  {
+    "protocol": "MySQL",
+    "product": "MySQL",
+    "pattern": "(?i)(?P<version>\\d+\\.\\d+\\.\\d+[^\\s\\x00]*)",
+    "confidence": 0.88,
+    "priority": 70
+  },
+  {
+    "protocol": "HTTP",
+    "product": "",
+    "pattern": "(?i)HTTP/",
+    "confidence": 0.60,
+    "priority": 50
+  }
+]

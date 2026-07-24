@@ -1,0 +1,56 @@
+services:
+  server:
+    build: .
+    image: banner-fingerprint:latest
+    command: /app/server
+    ports:
+      - "8080:8080"
+    environment:
+      - LISTEN_ADDR=:8080
+      - RULES_PATH=/app/configs/rules.json
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
+    user: "1000:1000"
+    networks:
+      - fingerprint-net
+    healthcheck:
+      test: ["CMD", "/app/server", "-healthcheck", "http://127.0.0.1:8080/health"]
+      interval: 3s
+      timeout: 5s
+      retries: 8
+      start_period: 5s
+
+  client:
+    build: .
+    image: banner-fingerprint:latest
+    entrypoint: ["/app/client"]
+    command:
+      - -file
+      - /app/testdata/banners.json
+      - -server
+      - http://server:8080
+      - -timeout
+      - "15"
+    networks:
+      - fingerprint-net
+    depends_on:
+      server:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    user: "1000:1000"
+
+networks:
+  fingerprint-net:
+    driver: bridge

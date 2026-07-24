@@ -1,0 +1,6 @@
+.git
+.cnb.yml
+.gitignore
+*.md
+Dockerfile
+.dockerignore
